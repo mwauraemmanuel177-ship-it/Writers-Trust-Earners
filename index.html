@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writers Trust Earn</title>
+<style>
+:root {
+ --navy:#10233f;
+ --blue:#2563eb;
+ --teal:#0f766e;
+ --bg:#f3f6fb;
+ --ink:#172033;
+ --muted:#64748b;
+ --line:#dbe3ef;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--ink);
+}
+header {
+ background:linear-gradient(120deg,#10233f,#1d4ed8);
+ color:white;
+ padding:22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:16px;
+}
+.brand {font-size:23px;font-weight:800}
+.tag {font-size:12px;opacity:.85}
+nav {display:flex;gap:8px;flex-wrap:wrap}
+button {
+ border:0;
+ border-radius:9px;
+ padding:11px 15px;
+ font-weight:bold;
+ cursor:pointer;
+ background:var(--blue);
+ color:white;
+}
+button.secondary {background:#e8eef8;color:var(--navy)}
+button.danger {background:#b91c1c}
+button.success {background:var(--teal)}
+button:disabled {opacity:.5;cursor:not-allowed}
+main {max-width:1180px;margin:28px auto;padding:0 18px}
+h1,h2 {color:var(--navy)}
+.hero,.panel {
+ background:white;
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:22px;
+ margin-top:20px;
+ box-shadow:0 6px 22px #10233f08;
+}
+.hero {
+ display:grid;
+ grid-template-columns:1.4fr 1fr;
+ gap:24px;
+ align-items:center;
+}
+.hero-art {
+ background:linear-gradient(140deg,#dbeafe,#ccfbf1);
+ border-radius:15px;
+ padding:24px;
+ text-align:center;
+ color:var(--navy);
+ font-size:18px;
+ font-weight:bold;
+}
+.hidden {display:none!important}
+.muted {color:var(--muted);line-height:1.55}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:14px;
+}
+.stat,.category {
+ background:#f8fafc;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:16px;
+}
+.stat strong {
+ font-size:25px;
+ display:block;
+ color:var(--navy);
+ margin-top:7px;
+}
+.stat span {font-size:13px;color:var(--muted)}
+.formgrid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+label {font-size:13px;font-weight:bold;display:block;margin-bottom:6px}
+input,textarea {
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ font:inherit;
+ background:white;
+}
+.full {grid-column:1/-1}
+.notice {
+ padding:13px 15px;
+ border-radius:10px;
+ background:#eff6ff;
+ border:1px solid #bfdbfe;
+ color:#1e3a8a;
+ font-size:13px;
+ line-height:1.5;
+ margin:12px 0;
+}
+.warning {background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.tabs {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button {background:#e8eef8;color:var(--navy)}
+.tabs button.active {background:var(--navy);color:white}
+.category-grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+.tasklist {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.task {
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:14px;
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:center;
+}
+.task small {color:var(--muted);display:block;margin-top:5px}
+.pill {
+ display:inline-block;
+ padding:4px 8px;
+ border-radius:20px;
+ background:#e0f2fe;
+ color:#075985;
+ font-size:11px;
+ font-weight:bold;
+}
+.pill.pending {background:#fef3c7;color:#92400e}
+.pill.done {background:#dcfce7;color:#166534}
+table {width:100%;border-collapse:collapse;font-size:13px}
+th,td {
+ text-align:left;
+ padding:11px;
+ border-bottom:1px solid var(--line);
+ vertical-align:top;
+}
+th {color:var(--muted);background:#f8fafc}
+.modalback {
+ position:fixed;
+ inset:0;
+ background:#0f172acc;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ z-index:10;
+}
+.modal {
+ background:white;
+ border-radius:16px;
+ padding:24px;
+ max-width:620px;
+ width:100%;
+ max-height:90vh;
+ overflow:auto;
+}
+.modalhead {
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ align-items:center;
+}
+.close {background:#e2e8f0;color:#0f172a}
+footer {
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ padding:30px 15px;
+}
+@media(max-width:850px) {
+ .hero {grid-template-columns:1fr}
+ .grid,.category-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px) {
+ .grid,.category-grid,.formgrid,.tasklist {grid-template-columns:1fr}
+ .full {grid-column:auto}
+ header {padding:18px}
+ .task {align-items:flex-start;flex-direction:column}
+ table {display:block;overflow-x:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="brand">Writers Trust Earn</div>
+  <div class="tag">Learn • Complete tasks • Earn</div>
+ </div>
+ <nav>
+  <button class="secondary" onclick="showSection('home')">Home</button>
+  <button class="secondary" onclick="showSection('register')">Register</button>
+  <button class="secondary" onclick="showSection('login')">User Login</button>
+  <button class="secondary" onclick="showSection('adminLogin')">Admin</button>
+ </nav>
+</header>
+
+<main>
+
+<section id="home">
+ <div class="hero">
+  <div>
+   <h1>Turn your skills into opportunities.</h1>
+   <p class="muted">
+    Explore academic writing, data entry, transcription
+    and screen-recording tasks. Complete work and track
+    your approved earnings from your dashboard.
+   </p>
+   <button onclick="showSection('register')">Create an account</button>
+   <button class="secondary" onclick="showSection('login')">Sign in</button>
+  </div>
+  <div class="hero-art">
+   ✍️ Writing<br><br>
+   ⌨️ Data entry<br><br>
+   🎧 Transcription<br><br>
+   🖥️ Screen recording
+  </div>
+ </div>
+
+ <div class="notice warning">
+  <b>Demonstration notice:</b>
+  This website is a front-end prototype. It does not
+  process real M-Pesa payments or securely verify identity.
+  Do not upload real identity documents to this demonstration.
+ </div>
+
+ <div class="panel">
+  <h2>How it works</h2>
+  <div class="grid">
+   <div class="stat">
+    <span>01 · Register</span>
+    <strong>Join</strong>
+    <span>Create your account.</span>
+   </div>
+   <div class="stat">
+    <span>02 · Activate</span>
+    <strong>KSh 170</strong>
+    <span>Activation request.</span>
+   </div>
+   <div class="stat">
+    <span>03 · Complete</span>
+    <strong>200 tasks</strong>
+    <span>50 tasks per category.</span>
+   </div>
+   <div class="stat">
+    <span>04 · Withdraw</span>
+    <strong>KSh 500</strong>
+    <span>Minimum withdrawal.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="register" class="panel hidden">
+ <h2>Create your account</h2>
+
+ <div class="notice warning">
+  The ID and face image fields are placeholders.
+  This demo does not upload or store the images.
+  A production website needs secure identity verification.
+ </div>
+
+ <form id="registerForm" class="formgrid">
+
+  <div>
+   <label>Full name</label>
+   <input id="regName" required autocomplete="name">
+  </div>
+
+  <div>
+   <label>M-Pesa phone number</label>
+   <input id="regPhone" required placeholder="07XXXXXXXX"
+    pattern="(?:\+254|0)7[0-9]{8}">
+  </div>
+
+  <div>
+   <label>Identification card scan</label>
+   <input id="idImage" type="file" accept="image/*" required>
+  </div>
+
+  <div>
+   <label>Face photo</label>
+   <input id="faceImage" type="file" accept="image/*"
+    capture="user" required>
+  </div>
+
+  <div>
+   <label>Create password (at least 9 characters)</label>
+   <input id="regPassword" type="password"
+    minlength="9" required autocomplete="new-password">
+  </div>
+
+  <div>
+   <label>Confirm password</label>
+   <input id="regConfirm" type="password"
+    minlength="9" required autocomplete="new-password">
+  </div>
+
+  <div class="full">
+   <label>
+    <input id="consent" type="checkbox" required style="width:auto">
+    I understand this is a demonstration website.
+   </label>
+  </div>
+
+  <div class="full">
+   <button type="submit">Continue to activation</button>
+  </div>
+
+ </form>
+</section>
+
+<section id="activation" class="panel hidden">
+ <h2>Activate your account</h2>
+
+ <div class="notice">
+  Activation fee: <b>KSh 170</b>.
+  Enter your M-Pesa number and request payment.
+  The payment recipient number is not displayed publicly.
+ </div>
+
+ <p class="muted">
+  A real M-Pesa STK Push requires a secure server connected
+  to Safaricom Daraja. This HTML demonstration only records
+  a payment request; it does not send a real prompt.
+ </p>
+
+ <form id="activationForm" class="formgrid">
+  <div class="full">
+   <label>M-Pesa number to receive the payment prompt</label>
+   <input id="payPhone" required placeholder="07XXXXXXXX"
+    pattern="(?:\+254|0)7[0-9]{8}">
+  </div>
+
+  <div class="full">
+   <button type="submit">Request KSh 170 payment prompt</button>
+  </div>
+ </form>
+
+ <div id="paymentPromptResult" class="notice hidden"></div>
+</section>
+
+<section id="login" class="panel hidden">
+ <h2>User login</h2>
+
+ <form id="loginForm" class="formgrid">
+  <div>
+   <label>Registered phone number</label>
+   <input id="loginPhone" required>
+  </div>
+
+  <div>
+   <label>Password</label>
+   <input id="loginPassword" type="password" required>
+  </div>
+
+  <div class="full">
+   <button type="submit">Sign in</button>
+  </div>
+ </form>
+</section>
+
+<section id="dashboard" class="hidden">
+
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+   <div>
+    <h2 id="welcome">Your dashboard</h2>
+    <p class="muted" id="accountStatus"></p>
+   </div>
+   <button class="secondary" onclick="logout()">Log out</button>
+  </div>
+
+  <div class="grid">
+   <div class="stat">
+    <span>Tasks approved</span>
+    <strong id="approvedCount">0</strong>
+   </div>
+   <div class="stat">
+    <span>Tasks submitted</span>
+    <strong id="submittedCount">0</strong>
+   </div>
+   <div class="stat">
+    <span>Approved earnings</span>
+    <strong id="earned">KSh 0</strong>
+   </div>
+   <div class="stat">
+    <span>Pending earnings</span>
+    <strong id="pendingEarned">KSh 0</strong>
+   </div>
+  </div>
+
+  <div class="notice warning hidden" id="notActivated">
+   Your account is awaiting activation approval.
+   You cannot submit tasks until activated.
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>Available task categories</h2>
+  <div class="category-grid" id="categoryCards"></div>
+ </div>
+
+ <div class="panel">
+  <div class="tabs" id="taskTabs"></div>
+  <h2 id="taskHeading">Academic writing tasks</h2>
+  <p class="muted">
+   Select a task to open its instructions.
+   Submit completed work for administrator review.
+   Rewards shown are sample amounts, not guaranteed payments.
+  </p>
+  <div class="tasklist" id="taskList"></div>
+ </div>
+
+ <div class="panel">
+  <h2>My submissions</h2>
+  <div id="mySubmissions" class="muted">No submissions yet.</div>
+ </div>
+
+ <div class="panel">
+  <h2>Withdrawal request</h2>
+  <p class="muted">
+   Minimum withdrawal: KSh 500.
+   Only approved earnings count toward your balance.
+  </p>
+
+  <form id="withdrawForm" class="formgrid">
+   <div>
+    <label>Amount (KSh)</label>
+    <input id="withdrawAmount" type="number" min="500" required>
+   </div>
+
+   <div>
+    <label>M-Pesa number</label>
+    <input id="withdrawPhone" required>
+   </div>
+
+   <div class="full">
+    <button type="submit">Request withdrawal</button>
+   </div>
+  </form>
+
+  <div id="withdrawStatus" class="muted"></div>
+ </div>
+</section>
+
+<section id="adminLogin" class="panel hidden">
+ <h2>Administrator sign in</h2>
+
+ <div class="notice warning">
+  Demonstration only: the administrator password is visible
+  in the HTML source. Use server-side authentication for a live site.
+ </div>
+
+ <form id="adminLoginForm" class="formgrid">
+  <div class="full">
+   <label>Admin password</label>
+   <input id="adminPassword" type="password" required>
+  </div>
+
+  <div class="full">
+   <button type="submit">Open admin panel</button>
+  </div>
+ </form>
+</section>
+
+<section id="admin" class="hidden">
+
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+   <h2>Administrator panel</h2>
+   <button class="secondary" onclick="adminLogout()">Log out</button>
+  </div>
+
+  <div class="grid">
+   <div class="stat"><span>Registered users</span><strong id="adminUsers">0</strong></div>
+   <div class="stat"><span>Awaiting activation</span><strong id="adminPending">0</strong></div>
+   <div class="stat"><span>Task submissions</span><strong id="adminSubs">0</strong></div>
+   <div class="stat"><span>Withdrawal requests</span><strong id="adminWithdrawals">0</strong></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>Activation requests</h2>
+  <div id="activationRequests"></div>
+ </div>
+
+ <div class="panel">
+  <h2>Task submissions awaiting review</h2>
+  <div id="submissionRequests"></div>
+ </div>
+
+ <div class="panel">
+  <h2>Withdrawal requests</h2>
+  <div id="withdrawalRequests"></div>
+ </div>
+
+ <div class="panel">
+  <h2>Task catalogue</h2>
+  <div id="adminTaskCounts"></div>
+ </div>
+</section>
+
+</main>
+
+<div id="taskModal" class="modalback hidden">
+ <div class="modal">
+  <div class="modalhead">
+   <h2 id="modalTitle">Task</h2>
+   <button class="close" onclick="closeTask()">X</button>
+  </div>
+
+  <p id="modalCategory" class="pill"></p>
+  <p id="modalDescription" class="muted"></p>
+  <p><b id="modalReward"></b></p>
+
+  <form id="taskSubmitForm">
+   <input type="hidden" id="modalTaskId">
+
+   <label>Your answer / work summary</label>
+   <textarea id="taskWork" rows="6" required></textarea>
+
+   <button type="submit">Submit for review</button>
+  </form>
+ </div>
+</div>
+
+<footer>
+ © 2026 Writers Trust Earn · Demonstration website.
+</footer>
+
+<script>
+const ADMIN_PASSWORD = "Manuu@123";
+const ACTIVATION_FEE = 170;
+const MIN_WITHDRAWAL = 500;
+
+const CATEGORIES = {
